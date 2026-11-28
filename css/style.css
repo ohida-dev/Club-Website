@@ -544,3 +544,134 @@ header {
     }
 
 }
+
+/* =========================
+   Latest Announcements
+========================= */
+
+.latest-announcements {
+    padding: 80px 5%;
+    border-top: 1px solid var(--border);
+}
+
+.announcements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.announcement-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 25px;
+
+    transition: border-color 0.3s,
+                transform 0.3s;
+}
+
+.announcement-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.announcement-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(249, 115, 22, 0.12);
+    border-radius: 10px;
+
+    font-size: 28px;
+}
+
+.announcement-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.announcement-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 12px;
+}
+
+.announcement-category {
+    color: var(--primary);
+    background-color: rgba(249, 115, 22, 0.1);
+
+    padding: 5px 12px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.announcement-meta time {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.announcement-content h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.announcement-content p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Announcements - Mobile */
+
+@media (max-width: 600px) {
+
+    .latest-announcements {
+        padding: 50px 6%;
+    }
+
+    .announcement-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .announcement-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .announcement-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .announcement-meta time {
+        font-size: 11px;
+    }
+
+    .announcement-content h3 {
+        font-size: 17px;
+    }
+
+    .announcement-content p {
+        font-size: 14px;
+    }
+}
