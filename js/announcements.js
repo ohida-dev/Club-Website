@@ -1,36 +1,4 @@
-// Temporary announcement data
-
-const announcements = [
-    {
-        id: 1,
-        title: "Welcome to CoolKidz!",
-        date: "2026-11-28",
-        category: "general",
-        description: "We're excited to welcome everyone to our community."
-    },
-    {
-        id: 2,
-        title: "New events coming soon",
-        date: "2026-11-27",
-        category: "events",
-        description: "Keep an eye on our events page for upcoming activities."
-    },
-    {
-        id: 3,
-        title: "Join our community",
-        date: "2026-11-25",
-        category: "community",
-        description: "Stay connected and get involved with CoolKidz."
-    },
-    {
-        id: 4,
-        title: "Important club update",
-        date: "2026-11-22",
-        category: "important",
-        description: "Please check our latest club updates and information."
-    }
-];
-
+let announcements = [];
 
 // Select HTML elements
 
@@ -63,12 +31,11 @@ const categoryIcons = {
 
 function formatDate(date) {
 
-    return new Date(date + "T00:00:00")
-        .toLocaleDateString("en-US", {
-            month: "long",
-            day: "numeric",
-            year: "numeric"
-        });
+    return new Date(date).toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
 }
 
 
@@ -79,6 +46,7 @@ function capitalize(text) {
     return text.charAt(0).toUpperCase()
         + text.slice(1);
 }
+
 
 // Render announcements
 
@@ -106,11 +74,6 @@ function renderAnnouncements() {
             return matchesSearch && matchesFilter;
         });
 
-    // Display newest announcements first
-
-    filteredAnnouncements.sort((a, b) =>
-        b.date.localeCompare(a.date)
-    );
 
     // Clear previous results
 
@@ -118,6 +81,13 @@ function renderAnnouncements() {
 
     emptyState.hidden =
         filteredAnnouncements.length !== 0;
+
+    emptyState.querySelector("h3").textContent =
+        "No announcements found";
+
+    emptyState.querySelector("p").textContent =
+        "Try a different search or category.";
+
 
     // Generate announcement cards
 
@@ -159,9 +129,10 @@ function renderAnnouncements() {
         const timeElement = card.querySelector("time");
 
         timeElement.textContent =
-            formatDate(announcement.date);
+            formatDate(announcement.created_at);
 
-        timeElement.dateTime = announcement.date;
+        timeElement.dateTime =
+            announcement.created_at;
 
         card.querySelector("h3").textContent =
             announcement.title;
@@ -173,6 +144,7 @@ function renderAnnouncements() {
 
     });
 }
+
 
 // Search functionality
 
@@ -208,6 +180,59 @@ filterButtons.forEach(button => {
 });
 
 
-// Initial rendering
+// Retrieve announcements from Supabase
 
-renderAnnouncements();
+async function loadAnnouncements() {
+
+    searchInput.disabled = true;
+
+    filterButtons.forEach(button => {
+        button.disabled = true;
+    });
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("announcements")
+            .select("*")
+            .eq("is_published", true)
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            throw error;
+        }
+
+        announcements = data || [];
+
+        renderAnnouncements();
+
+        searchInput.disabled = false;
+
+        filterButtons.forEach(button => {
+            button.disabled = false;
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Failed to load announcements:",
+            error
+        );
+
+        announcementsList.replaceChildren();
+
+        emptyState.hidden = false;
+
+        emptyState.querySelector("h3").textContent =
+            "Unable to load announcements";
+
+        emptyState.querySelector("p").textContent =
+            "Please refresh the page and try again.";
+
+    }
+}
+
+
+// Load announcements when page opens
+
+loadAnnouncements();
