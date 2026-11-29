@@ -1,39 +1,9 @@
-// Temporary event data
 
-const events = [
-    {
-        id: 1,
-        title: "Welcome Meetup",
-        date: "2026-12-05",
-        location: "CIU Campus",
-        description: "Meet the community and make new friends.",
-        icon: "👥"
-    },
-    {
-        id: 2,
-        title: "Game Night",
-        date: "2026-12-12",
-        location: "CIU Campus",
-        description: "An evening of fun and friendly competition.",
-        icon: "🎮"
-    },
-    {
-        id: 3,
-        title: "Movie Night",
-        date: "2026-12-19",
-        location: "CIU Campus",
-        description: "Relax and enjoy a movie together.",
-        icon: "🎬"
-    },
-    {
-        id: 4,
-        title: "Community Meetup",
-        date: "2026-11-20",
-        location: "CIU Campus",
-        description: "An afternoon with the CoolKids community.",
-        icon: "☕"
-    }
-];
+
+let events = [];
+
+
+
 
 const eventsList = document.getElementById("events-list");
 const searchInput = document.getElementById("event-search");
@@ -83,7 +53,7 @@ function renderEvents() {
 
         const matchesFilter =
             currentFilter === "all" ||
-            getEventStatus(event.date) === currentFilter;
+            getEventStatus(event.event_date) === currentFilter;
 
         return matchesSearch && matchesFilter;
     });
@@ -94,7 +64,7 @@ function renderEvents() {
 
     filteredEvents.forEach(event => {
 
-        const status = getEventStatus(event.date);
+        const status = getEventStatus(event.event_date);
 
         const card = document.createElement("article");
 
@@ -120,8 +90,25 @@ function renderEvents() {
             </div>
         `;
 
-        card.querySelector(".event-image span").textContent =
-            event.icon;
+
+    const imageContainer = card.querySelector(".event-image");
+
+    if (event.image_url) {
+
+    const image = document.createElement("img");
+
+    image.src = event.image_url;
+    image.alt = event.title;
+    image.loading = "lazy";
+
+    imageContainer.replaceChildren(image);
+
+} else {
+
+    imageContainer.querySelector("span").textContent =
+        event.icon || "📅";
+
+}
 
         const statusElement = card.querySelector(".event-status");
 
@@ -130,8 +117,8 @@ function renderEvents() {
         statusElement.textContent =
             status === "upcoming" ? "Upcoming" : "Past Event";
 
-        card.querySelector(".event-date").textContent =
-            formatDate(event.date);
+card.querySelector(".event-date").textContent =
+    formatDate(event.event_date);
 
         card.querySelector("h3").textContent =
             event.title;
@@ -173,6 +160,45 @@ filterButtons.forEach(button => {
 });
 
 
-// Display events when the page loads
 
-renderEvents();
+// Retrieve events from Supabase
+
+async function loadEvents() {
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("events")
+            .select("*")
+            .eq("is_published", true)
+            .order("event_date", { ascending: true });
+
+        if (error) {
+            throw error;
+        }
+
+        events = data || [];
+
+        renderEvents();
+
+    } catch (error) {
+
+        console.error("Failed to load events:", error);
+
+        eventsList.replaceChildren();
+
+        emptyState.hidden = false;
+
+        emptyState.querySelector("h3").textContent =
+            "Unable to load events";
+
+        emptyState.querySelector("p").textContent =
+            "Please refresh the page and try again.";
+
+    }
+}
+
+
+// Load events when the page opens
+
+loadEvents();
