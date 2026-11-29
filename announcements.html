@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoolKidz | Announcements</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            Cool<span>Kidz.</span>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="announcements.html">Announcements</a></li>
+            <li class="mobile-admin">
+                <a href="admin/login.html">Admin Login</a>
+            </li>
+        </ul>
+
+        <div class="nav-actions">
+
+            <button id="theme-toggle" class="theme-toggle"
+                    type="button" aria-label="Switch to light mode">
+                ☀
+            </button>
+
+            <a href="admin/login.html" class="admin-btn">
+                Admin
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                    type="button" aria-label="Open menu"
+                    aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+    </nav>
+</header>
+
+    <main>
+
+    <!-- Page Header -->
+
+    <section class="page-header">
+
+        <span class="section-tag">Stay informed</span>
+
+        <h1>Club <span>Announcements.</span></h1>
+
+        <p>
+            Stay up to date with everything happening at CoolKidz.
+        </p>
+
+    </section>
+
+    <!-- Announcements Section -->
+
+    <section class="announcements-page">
+
+        <div class="section-container">
+
+            <!-- Search and Filters -->
+
+            <div class="events-toolbar">
+
+                <input
+                    type="search"
+                    id="announcement-search"
+                    class="search-input"
+                    placeholder="Search announcements..."
+                    aria-label="Search announcements"
+                >
+
+                <div class="event-filters">
+
+                    <button class="filter-btn active"
+                            data-filter="all"
+                            aria-pressed="true">
+                        All
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="general"
+                            aria-pressed="false">
+                        General
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="events"
+                            aria-pressed="false">
+                        Events
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="community"
+                            aria-pressed="false">
+                        Community
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="important"
+                            aria-pressed="false">
+                        Important
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Dynamic Announcements -->
+
+            <div class="announcements-list"
+                 id="announcements-list">
+            </div>
+
+            <!-- Empty State -->
+
+            <div class="empty-state"
+                 id="empty-state" hidden>
+
+                <h3>No announcements found</h3>
+
+                <p>Try a different search or category.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/main.js"></script>
+<script src="js/announcements.js"></script>
+
+</body>
+</html>

@@ -1062,3 +1062,22 @@ html {
         font-size: 12px;
     }
 }
+
+/* =========================
+   Announcements Page
+========================= */
+
+.announcements-page {
+    padding: 30px 5% 80px;
+    min-height: 50vh;
+}
+
+/* Announcements Page - Responsive */
+
+@media (max-width: 768px) {
+
+    .announcements-page {
+        padding: 20px 6% 50px;
+    }
+
+}
