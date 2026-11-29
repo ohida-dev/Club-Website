@@ -1081,3 +1081,17 @@ html {
     }
 
 }
+
+/* Homepage loading and empty states */
+
+.home-message {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    line-height: 1.6;
+}
