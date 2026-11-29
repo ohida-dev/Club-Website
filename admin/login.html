@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CoolKidz | Admin Login</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body class="admin-login-page">
+
+    <header class="login-header">
+
+        <a href="../index.html" class="logo">
+            Cool<span>Kidz.</span>
+        </a>
+
+        <button id="theme-toggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Switch to light mode">
+            ☀
+        </button>
+
+    </header>
+
+    <main class="login-main">
+
+        <div class="login-wrapper">
+
+            <div class="login-card">
+
+                <div class="login-heading">
+
+                    <div class="login-icon">🔐</div>
+
+                    <h1>Admin <span>Login.</span></h1>
+
+                    <p>
+                        Sign in to manage the CoolKidz community.
+                    </p>
+
+                </div>
+
+                <form id="login-form">
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="toggle-password"
+                                class="password-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p id="login-message"
+                       class="login-message"
+                       role="status"
+                       hidden>
+                    </p>
+
+                    <button
+                        type="submit"
+                        id="login-button"
+                        class="login-button">
+
+                        Sign In &rarr;
+
+                    </button>
+
+                </form>
+
+                <div class="login-footer">
+
+                    Authorized administrators only.
+
+                </div>
+
+            </div>
+
+            <a href="../index.html" class="back-link">
+                &larr; Back to website
+            </a>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../js/supabase.js"></script>
+
+    <script src="../js/main.js"></script>
+
+    <script src="../js/auth.js"></script>
+
+</body>
+</html>

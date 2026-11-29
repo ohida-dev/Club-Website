@@ -1,9 +1,4 @@
-
-
 let events = [];
-
-
-
 
 const eventsList = document.getElementById("events-list");
 const searchInput = document.getElementById("event-search");
@@ -36,6 +31,14 @@ function formatDate(date) {
         day: "numeric",
         year: "numeric"
     });
+}
+
+
+// Format the event time
+
+function formatTime(time) {
+
+    return time ? time.slice(0, 5) : "";
 }
 
 
@@ -91,24 +94,29 @@ function renderEvents() {
         `;
 
 
-    const imageContainer = card.querySelector(".event-image");
+        // Display event image or emoji
 
-    if (event.image_url) {
+        const imageContainer = card.querySelector(".event-image");
 
-    const image = document.createElement("img");
+        if (event.image_url) {
 
-    image.src = event.image_url;
-    image.alt = event.title;
-    image.loading = "lazy";
+            const image = document.createElement("img");
 
-    imageContainer.replaceChildren(image);
+            image.src = event.image_url;
+            image.alt = event.title;
+            image.loading = "lazy";
 
-} else {
+            imageContainer.replaceChildren(image);
 
-    imageContainer.querySelector("span").textContent =
-        event.icon || "📅";
+        } else {
 
-}
+            imageContainer.querySelector("span").textContent =
+                event.icon || "📅";
+
+        }
+
+
+        // Display event status
 
         const statusElement = card.querySelector(".event-status");
 
@@ -117,8 +125,19 @@ function renderEvents() {
         statusElement.textContent =
             status === "upcoming" ? "Upcoming" : "Past Event";
 
-card.querySelector(".event-date").textContent =
-    formatDate(event.event_date);
+
+        // Display event date and time
+
+        const formattedDate = formatDate(event.event_date);
+
+        const formattedTime = formatTime(event.event_time);
+
+        card.querySelector(".event-date").textContent =
+            formattedDate +
+            (formattedTime ? " · " + formattedTime : "");
+
+
+        // Display remaining event information
 
         card.querySelector("h3").textContent =
             event.title;
@@ -130,7 +149,9 @@ card.querySelector(".event-date").textContent =
             event.description;
 
         eventsList.appendChild(card);
+
     });
+
 }
 
 
@@ -146,19 +167,24 @@ filterButtons.forEach(button => {
     button.addEventListener("click", () => {
 
         filterButtons.forEach(btn => {
+
             btn.classList.remove("active");
+
             btn.setAttribute("aria-pressed", "false");
+
         });
 
         button.classList.add("active");
+
         button.setAttribute("aria-pressed", "true");
 
         currentFilter = button.dataset.filter;
 
         renderEvents();
-    });
-});
 
+    });
+
+});
 
 
 // Retrieve events from Supabase
@@ -196,6 +222,7 @@ async function loadEvents() {
             "Please refresh the page and try again.";
 
     }
+
 }
 
 

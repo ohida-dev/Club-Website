@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CoolKidz | Manage Events</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body class="admin-page">
+
+    <div id="admin-loading" class="admin-loading">
+        <p>Verifying administrator access...</p>
+    </div>
+
+    <div id="admin-layout" class="admin-layout" hidden>
+
+        <!-- Sidebar -->
+
+        <aside class="admin-sidebar" id="admin-sidebar">
+
+            <a href="../index.html" class="logo">
+                Cool<span>Kidz.</span>
+            </a>
+
+            <p class="sidebar-label">ADMIN PANEL</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" >
+                    📊 Dashboard
+                </a>
+
+                <a href="events.html" class="active">
+                    📅 Events
+                </a>
+
+                <a href="announcements.html">
+                    📢 Announcements
+                </a>
+
+                <a href="reports.html">
+                    📈 Reports
+                </a>
+
+                <a href="../index.html">
+                    🌐 View Website
+                </a>
+
+            </nav>
+
+            <button id="logout-button" class="logout-button">
+                Logout
+            </button>
+
+        </aside>
+
+
+        <!-- Main dashboard -->
+
+        <div class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button id="sidebar-toggle"
+                            class="sidebar-toggle"
+                            type="button"
+                            aria-label="Toggle sidebar"
+                            aria-controls="admin-sidebar"
+                            aria-expanded="false">
+                        ☰
+                    </button>
+
+                    <h2>Events</h2>
+
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button id="theme-toggle"
+                            class="theme-toggle"
+                            type="button"
+                            aria-label="Switch to light mode">
+                        ☀
+                    </button>
+
+                    <span id="admin-name">Admin</span>
+
+                </div>
+
+            </header>
+
+
+            <main class="admin-content">
+
+    <section class="management-heading">
+
+        <div>
+            <h1>Manage <span>Events.</span></h1>
+            <p>Create, edit and publish CoolKidz events.</p>
+        </div>
+
+        <button id="new-event-button" class="management-btn">
+            + New Event
+        </button>
+
+    </section>
+
+    <input
+        type="search"
+        id="admin-event-search"
+        class="search-input"
+        placeholder="Search events..."
+        aria-label="Search events"
+    >
+
+    <p id="event-message" role="status"></p>
+
+    <div id="admin-events-list" class="management-list">
+        <p>Loading events...</p>
+    </div>
+
+    <!-- Event form -->
+
+    <dialog id="event-dialog" class="management-dialog">
+
+        <div class="dialog-heading">
+
+            <h2 id="event-form-title">Create Event</h2>
+
+            <button type="button" id="close-event-dialog"
+                    class="dialog-close"
+                    aria-label="Close">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="event-form">
+
+            <div class="form-group">
+                <label for="event-title">Event Title</label>
+                <input type="text" id="event-title" required>
+            </div>
+
+            <div class="form-group">
+                <label for="event-description">Description</label>
+                <textarea id="event-description" rows="4" required></textarea>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="event-date">Date</label>
+                    <input type="date" id="event-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="event-time">Time</label>
+                    <input type="time" id="event-time">
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="event-location">Location</label>
+                <input type="text" id="event-location" required>
+            </div>
+
+            <div class="form-group">
+                <label for="event-image">Image URL (optional)</label>
+                <input type="url" id="event-image"
+                       placeholder="https://example.com/image.jpg">
+            </div>
+
+            <div class="form-group">
+                <label for="event-icon">Event Emoji</label>
+                <input type="text" id="event-icon" value="📅">
+            </div>
+
+            <label class="publish-checkbox">
+                <input type="checkbox" id="event-published">
+                Publish event immediately
+            </label>
+
+            <p id="event-form-message" role="status"></p>
+
+            <div class="dialog-actions">
+
+                <button type="button" id="cancel-event"
+                        class="management-secondary-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" id="save-event"
+                        class="management-btn">
+                    Save Event
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+</main>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/admin-events.js"></script>
+
+</body>
+</html>

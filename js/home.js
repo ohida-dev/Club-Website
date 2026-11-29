@@ -41,6 +41,14 @@ function formatEventDate(date) {
 }
 
 
+// Format event times
+
+function formatEventTime(time) {
+
+    return time ? time.slice(0, 5) : "";
+}
+
+
 // Format announcement dates
 
 function formatAnnouncementDate(date) {
@@ -109,6 +117,9 @@ function renderUpcomingEvents(events) {
             </div>
         `;
 
+
+        // Display event image or emoji
+
         const imageContainer = card.querySelector(".event-image");
 
         if (event.image_url) {
@@ -127,8 +138,19 @@ function renderUpcomingEvents(events) {
                 event.icon || "📅";
         }
 
+
+        // Display event date and time
+
+        const formattedDate = formatEventDate(event.event_date);
+
+        const formattedTime = formatEventTime(event.event_time);
+
         card.querySelector(".event-date").textContent =
-            formatEventDate(event.event_date);
+            formattedDate +
+            (formattedTime ? " · " + formattedTime : "");
+
+
+        // Display remaining event information
 
         card.querySelector("h3").textContent =
             event.title;

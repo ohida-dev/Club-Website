@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CoolKidz | Manage Announcements</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+</head>
+
+<body class="admin-page">
+
+    <div id="admin-loading" class="admin-loading">
+        <p>Verifying administrator access...</p>
+    </div>
+
+    <div id="admin-layout" class="admin-layout" hidden>
+
+        <!-- Sidebar -->
+
+        <aside class="admin-sidebar" id="admin-sidebar">
+
+            <a href="../index.html" class="logo">
+                Cool<span>Kidz.</span>
+            </a>
+
+            <p class="sidebar-label">ADMIN PANEL</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html">
+                    📊 Dashboard
+                </a>
+
+                <a href="events.html">
+                    📅 Events
+                </a>
+
+                <a href="announcements.html" class="active">
+                    📢 Announcements
+                </a>
+
+                <a href="reports.html">
+                    📈 Reports
+                </a>
+
+                <a href="../index.html">
+                    🌐 View Website
+                </a>
+
+            </nav>
+
+            <button id="logout-button" class="logout-button">
+                Logout
+            </button>
+
+        </aside>
+
+
+        <div class="admin-main">
+
+            <!-- Topbar -->
+
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button id="sidebar-toggle"
+                            class="sidebar-toggle"
+                            type="button"
+                            aria-label="Toggle sidebar"
+                            aria-controls="admin-sidebar"
+                            aria-expanded="false">
+                        ☰
+                    </button>
+
+                    <h2>Manage Announcements</h2>
+
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button id="theme-toggle"
+                            class="theme-toggle"
+                            type="button"
+                            aria-label="Switch to light mode">
+                        ☀
+                    </button>
+
+                    <span id="admin-name">Admin</span>
+
+                </div>
+
+            </header>
+
+
+            <!-- Main content -->
+
+            <main class="admin-content">
+
+                <section class="management-heading">
+
+                    <div>
+
+                        <h1>Manage <span>Announcements.</span></h1>
+
+                        <p>
+                            Keep the CoolKidz community updated.
+                        </p>
+
+                    </div>
+
+                    <button id="new-announcement-button"
+                            class="management-btn">
+                        + New Announcement
+                    </button>
+
+                </section>
+
+
+                <input type="search"
+                       id="admin-announcement-search"
+                       class="search-input"
+                       placeholder="Search announcements..."
+                       aria-label="Search announcements">
+
+
+                <p id="announcement-message" role="status"></p>
+
+
+                <div id="admin-announcements-list"
+                     class="management-list">
+
+                    <p>Loading announcements...</p>
+
+                </div>
+
+
+                <!-- Announcement form -->
+
+                <dialog id="announcement-dialog"
+                        class="management-dialog">
+
+                    <div class="dialog-heading">
+
+                        <h2 id="announcement-form-title">
+                            Create Announcement
+                        </h2>
+
+                        <button type="button"
+                                id="close-announcement-dialog"
+                                class="dialog-close"
+                                aria-label="Close">
+                            &times;
+                        </button>
+
+                    </div>
+
+
+                    <form id="announcement-form">
+
+                        <div class="form-group">
+
+                            <label for="announcement-title">
+                                Announcement Title
+                            </label>
+
+                            <input type="text"
+                                   id="announcement-title"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="announcement-description">
+                                Description
+                            </label>
+
+                            <textarea id="announcement-description"
+                                      rows="5"
+                                      required></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="announcement-category">
+                                Category
+                            </label>
+
+                            <select id="announcement-category"
+                                    required>
+
+                                <option value="general">
+                                    General
+                                </option>
+
+                                <option value="events">
+                                    Events
+                                </option>
+
+                                <option value="community">
+                                    Community
+                                </option>
+
+                                <option value="important">
+                                    Important
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <label class="publish-checkbox">
+
+                            <input type="checkbox"
+                                   id="announcement-published">
+
+                            Publish announcement immediately
+
+                        </label>
+
+
+                        <p id="announcement-form-message"
+                           role="status"></p>
+
+
+                        <div class="dialog-actions">
+
+                            <button type="button"
+                                    id="cancel-announcement"
+                                    class="management-secondary-btn">
+                                Cancel
+                            </button>
+
+                            <button type="submit"
+                                    id="save-announcement"
+                                    class="management-btn">
+                                Save Announcement
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </dialog>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../js/supabase.js"></script>
+
+    <script src="../js/main.js"></script>
+
+    <script src="../js/admin.js"></script>
+
+    <script src="../js/admin-announcements.js"></script>
+
+</body>
+</html>
