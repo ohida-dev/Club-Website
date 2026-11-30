@@ -100,3 +100,26 @@ const currentYear = document.getElementById("current-year");
 if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
 }
+
+// Meet the Duo popup
+
+const meetDuoButton = document.getElementById("meet-duo-button");
+const duoPopup = document.getElementById("duo-popup");
+const closeDuoPopup = document.getElementById("close-duo-popup");
+
+if (meetDuoButton && duoPopup && closeDuoPopup) {
+
+    meetDuoButton.addEventListener("click", () => {
+        duoPopup.showModal();
+    });
+
+    closeDuoPopup.addEventListener("click", () => {
+        duoPopup.close();
+    });
+
+    duoPopup.addEventListener("click", (event) => {
+        if (event.target === duoPopup) {
+            duoPopup.close();
+        }
+    });
+}
