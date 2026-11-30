@@ -12,3 +12,11 @@ node_modules/
 # System files
 .DS_Store
 Thumbs.db
+
+# Private attendance exports
+*.xlsx
+*.xls
+*.csv
+
+# Downloaded attendance QR codes
+CoolKidz-attendance-*.png

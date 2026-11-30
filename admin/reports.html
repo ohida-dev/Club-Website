@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CoolKidz | Attendance Reports</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/reports.css">
+
+</head>
+
+<body class="admin-page">
+
+    <div id="admin-loading" class="admin-loading">
+        <p>Verifying administrator access...</p>
+    </div>
+
+    <div id="admin-layout" class="admin-layout" hidden>
+
+        <aside class="admin-sidebar" id="admin-sidebar">
+
+            <a href="../index.html" class="logo">
+                Cool<span>Kidz.</span>
+            </a>
+
+            <p class="sidebar-label">ADMIN PANEL</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html">
+                    📊 Dashboard
+                </a>
+
+                <a href="events.html">
+                    📅 Events
+                </a>
+
+                <a href="announcements.html">
+                    📢 Announcements
+                </a>
+
+                <a href="attendance.html">
+                    📱 Attendance
+                </a>
+
+                <a href="reports.html" class="active">
+                    📈 Reports
+                </a>
+
+                <a href="../index.html">
+                    🌐 View Website
+                </a>
+
+            </nav>
+
+            <button id="logout-button" class="logout-button">
+                Logout
+            </button>
+
+        </aside>
+
+
+        <div class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button id="sidebar-toggle"
+                            class="sidebar-toggle"
+                            type="button"
+                            aria-label="Toggle sidebar"
+                            aria-controls="admin-sidebar"
+                            aria-expanded="false">
+                        ☰
+                    </button>
+
+                    <h2>Attendance Reports</h2>
+
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button id="theme-toggle"
+                            class="theme-toggle"
+                            type="button"
+                            aria-label="Switch to light mode">
+                        ☀
+                    </button>
+
+                    <span id="admin-name">Admin</span>
+
+                </div>
+
+            </header>
+
+
+            <main class="admin-content">
+
+                <section class="management-heading">
+
+                    <div>
+
+                        <h1>Attendance <span>Reports.</span></h1>
+
+                        <p>
+                            Monitor participation and export
+                            event attendance records.
+                        </p>
+
+                    </div>
+
+                    <button id="export-excel-button"
+                            class="export-btn"
+                            type="button"
+                            disabled>
+
+                        ↓ Export Excel
+
+                    </button>
+
+                </section>
+
+
+                <!-- Attendance statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">👥</div>
+
+                        <h2 id="report-total-attendance">—</h2>
+
+                        <p>Total Check-ins</p>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">🎓</div>
+
+                        <h2 id="report-unique-students">—</h2>
+
+                        <p>Unique Students</p>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">📅</div>
+
+                        <h2 id="report-tracked-events">—</h2>
+
+                        <p>Events with Attendance</p>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">📈</div>
+
+                        <h2 id="report-average-attendance">—</h2>
+
+                        <p>Average Attendance</p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Attendance filters -->
+
+                <section class="reports-panel">
+
+                    <h2>Attendance Records</h2>
+
+                    <p class="reports-description">
+                        Select an event or search for a student.
+                    </p>
+
+                    <div class="reports-toolbar">
+
+                        <div class="report-filter">
+
+                            <label for="report-event-filter">
+                                Event
+                            </label>
+
+                            <select id="report-event-filter">
+
+                                <option value="all">
+                                    All Events
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="report-filter">
+
+                            <label for="report-search">
+                                Search Students
+                            </label>
+
+                            <input type="search"
+                                   id="report-search"
+                                   placeholder="Name or student ID">
+
+                        </div>
+
+
+                        <button id="refresh-reports-button"
+                                class="management-secondary-btn"
+                                type="button">
+
+                            ↻ Refresh
+
+                        </button>
+
+                    </div>
+
+
+                    <p id="reports-message" role="status"></p>
+
+                    <p id="reports-result-count">
+                        Loading attendance records...
+                    </p>
+
+
+                    <!-- Attendance table -->
+
+                    <div class="reports-table-wrapper">
+
+                        <table class="reports-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>#</th>
+
+                                    <th>Student Name</th>
+
+                                    <th>Student ID</th>
+
+                                    <th>Event</th>
+
+                                    <th>Check-in Time</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="reports-table-body">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div id="reports-empty-state"
+                         class="reports-empty-state"
+                         hidden>
+
+                        <span>📋</span>
+
+                        <h3>No attendance records found</h3>
+
+                        <p>
+                            Try selecting another event
+                            or changing your search.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Event participation summary -->
+
+                <section class="reports-panel">
+
+                    <h2>Attendance by Event</h2>
+
+                    <p class="reports-description">
+                        Compare student participation across events.
+                    </p>
+
+                    <div id="event-attendance-summary">
+
+                        <p>Loading event statistics...</p>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../js/supabase.js"></script>
+
+    <script src="../js/main.js"></script>
+
+     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+    <script src="../js/admin-reports.js"></script>
+
+
+    <script src="../js/admin.js"></script>
+
+</body>
+
+</html>

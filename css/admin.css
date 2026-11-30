@@ -892,3 +892,42 @@
     }
 
 }
+
+/* Updated dashboard quick actions */
+
+.quick-actions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-card {
+    min-width: 0;
+}
+
+.quick-action-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
+
+    .quick-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card h2 {
+        font-size: 26px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+}

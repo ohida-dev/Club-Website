@@ -72,56 +72,186 @@ function getAdminToday() {
 
 async function loadDashboardStats() {
 
-    const message = document.getElementById("dashboard-message");
+    const message =
+        document.getElementById("dashboard-message");
 
     try {
 
         const results = await Promise.all([
 
-            supabaseClient
-                .from("events")
-                .select("id", { count: "exact", head: true }),
+            // Total events
 
             supabaseClient
                 .from("events")
-                .select("id", { count: "exact", head: true })
+                .select("id", {
+                    count: "exact",
+                    head: true
+                }),
+
+
+            // Upcoming published events
+
+            supabaseClient
+                .from("events")
+                .select("id", {
+                    count: "exact",
+                    head: true
+                })
                 .gte("event_date", getAdminToday())
                 .eq("is_published", true),
 
+
+            // Total announcements
+
             supabaseClient
                 .from("announcements")
-                .select("id", { count: "exact", head: true }),
+                .select("id", {
+                    count: "exact",
+                    head: true
+                }),
+
+
+            // Published events
 
             supabaseClient
                 .from("events")
-                .select("id", { count: "exact", head: true })
-                .eq("is_published", true)
+                .select("id", {
+                    count: "exact",
+                    head: true
+                })
+                .eq("is_published", true),
+
+
+            // Total attendance records
+
+            supabaseClient
+                .from("attendance_records")
+                .select("id", {
+                    count: "exact",
+                    head: true
+                }),
+
+
+            // Active attendance sessions
+
+            supabaseClient
+                .from("attendance_sessions")
+                .select("id", {
+                    count: "exact",
+                    head: true
+                })
+                .eq("is_active", true)
+                .gt("expires_at", new Date().toISOString())
 
         ]);
+
 
         results.forEach(result => {
 
             if (result.error) {
+
                 throw result.error;
+
             }
 
         });
 
-        document.getElementById("total-events").textContent =
-            results[0].count ?? 0;
 
-        document.getElementById("upcoming-count").textContent =
-            results[1].count ?? 0;
+        // Retrieve attendance data with pagination
 
-        document.getElementById("total-announcements").textContent =
-            results[2].count ?? 0;
+        const uniqueStudents = new Set();
 
-        document.getElementById("published-events").textContent =
-            results[3].count ?? 0;
+        const trackedEvents = new Set();
+
+        const pageSize = 500;
+
+        let start = 0;
+
+
+        while (true) {
+
+            const { data, error } = await supabaseClient
+
+                .from("attendance_records")
+
+                .select("student_id, event_id")
+
+                .order("id", { ascending: true })
+
+                .range(start, start + pageSize - 1);
+
+
+            if (error) {
+
+                throw error;
+
+            }
+
+
+            data.forEach(record => {
+
+                uniqueStudents.add(record.student_id);
+
+                trackedEvents.add(record.event_id);
+
+            });
+
+
+            if (data.length < pageSize) {
+
+                break;
+
+            }
+
+
+            start += pageSize;
+
+        }
+
+
+        // Display statistics
+
+        document.getElementById("total-events")
+            .textContent = results[0].count ?? 0;
+
+
+        document.getElementById("upcoming-count")
+            .textContent = results[1].count ?? 0;
+
+
+        document.getElementById("total-announcements")
+            .textContent = results[2].count ?? 0;
+
+
+        document.getElementById("published-events")
+            .textContent = results[3].count ?? 0;
+
+
+        document.getElementById("total-check-ins")
+            .textContent = results[4].count ?? 0;
+
+
+        document.getElementById("active-sessions")
+            .textContent = results[5].count ?? 0;
+
+
+        document.getElementById("unique-students")
+            .textContent = uniqueStudents.size;
+
+
+        document.getElementById("tracked-events")
+            .textContent = trackedEvents.size;
+
+
+        message.hidden = true;
+
 
     } catch (error) {
 
-        console.error("Failed to load statistics:", error);
+        console.error(
+            "Failed to load dashboard statistics:",
+            error
+        );
 
         message.textContent =
             "Unable to load dashboard statistics.";
