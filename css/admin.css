@@ -931,3 +931,7 @@
     }
 
 }
+
+.sidebar-nav a[hidden] {
+    display: none !important;
+}

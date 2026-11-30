@@ -26,7 +26,7 @@ async function requireAdmin() {
     const { data: admin, error: adminError } =
         await supabaseClient
             .from("admins")
-            .select("user_id, full_name")
+            .select("user_id, full_name, role")
             .eq("user_id", data.user.id)
             .maybeSingle();
 
@@ -346,6 +346,7 @@ window.addEventListener("resize", () => {
 
 });
 
+
 // Initialize dashboard
 
 async function initializeDashboard() {
@@ -368,15 +369,34 @@ async function initializeDashboard() {
                 admin.full_name.trim().split(/\s+/)[0];
         }
 
+
+        // Show owner-only navigation links
+
+        document.querySelectorAll("[data-owner-only]")
+            .forEach(link => {
+
+                link.hidden = admin.role !== "owner";
+
+            });
+
+
+        // Display administrator layout
+
         adminLoading.hidden = true;
 
         adminLayout.hidden = false;
+
+
+        // Notify page-specific JavaScript
 
         document.dispatchEvent(
             new CustomEvent("admin-ready", {
                 detail: admin
             })
         );
+
+
+        // Load statistics only on the dashboard
 
         if (document.getElementById("total-events")) {
             await loadDashboardStats();
@@ -385,6 +405,8 @@ async function initializeDashboard() {
     } catch (error) {
 
         console.error("Dashboard initialization failed:", error);
+
+        adminLayout.hidden = true;
 
         adminLoading.hidden = false;
 

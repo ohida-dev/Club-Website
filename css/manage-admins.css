@@ -1,0 +1,272 @@
+/* =========================
+   MANAGE ADMINISTRATORS
+========================= */
+
+#owner-content[hidden],
+#owner-loading[hidden],
+#owner-access-denied[hidden] {
+    display: none;
+}
+
+#owner-loading {
+    padding: 40px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+
+/* Owner badge */
+
+.owner-badge {
+    background: rgba(249, 115, 22, 0.12);
+    color: var(--primary);
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* Main layout */
+
+.admin-team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 25px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+.admin-team-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    min-width: 0;
+}
+
+.admin-team-panel h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.team-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.team-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.team-panel-heading h2 {
+    margin-bottom: 0;
+}
+
+
+/* Invitation form */
+
+.admin-permission-note {
+    background: rgba(249, 115, 22, 0.08);
+    border: 1px solid rgba(249, 115, 22, 0.2);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 25px;
+}
+
+.admin-permission-note strong {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.admin-permission-note p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+.invite-btn {
+    width: 100%;
+}
+
+#invite-message,
+#team-message {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+
+/* Team members */
+
+#admin-members-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-member-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.admin-member-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-member-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(249, 115, 22, 0.12);
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.admin-member-details {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-member-details h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.admin-member-details p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.member-role {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.member-role.owner {
+    color: var(--primary);
+    background: rgba(249, 115, 22, 0.12);
+}
+
+.member-role.admin {
+    color: var(--text-secondary);
+    background: var(--card-bg);
+}
+
+.remove-admin-btn {
+    background: transparent;
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    padding: 9px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.remove-admin-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.remove-admin-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Access denied */
+
+#owner-access-denied {
+    text-align: center;
+    padding: 45px 25px;
+}
+
+#owner-access-denied p {
+    color: var(--text-secondary);
+    margin: 15px 0 30px;
+}
+
+#owner-access-denied .management-btn {
+    display: inline-block;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 1100px) {
+
+    .admin-team-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .admin-team-panel {
+        padding: 20px;
+    }
+
+    .admin-team-panel h2 {
+        font-size: 19px;
+    }
+
+    .owner-badge {
+        align-self: flex-start;
+    }
+
+    .admin-member-card {
+        padding: 15px;
+    }
+
+    .remove-admin-btn {
+        width: 100%;
+    }
+
+}
+
+/* Disabled buttons */
+
+.invite-btn:disabled,
+#refresh-admins-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Hide empty feedback messages */
+
+#invite-message:empty,
+#team-message:empty {
+    display: none;
+}
