@@ -1,0 +1,490 @@
+/* =========================
+   ATTENDANCE MANAGEMENT
+========================= */
+
+.attendance-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.attendance-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    min-width: 0;
+}
+
+.attendance-panel h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.panel-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.attendance-note {
+    padding: 15px;
+    background: rgba(249, 115, 22, 0.08);
+    border-left: 3px solid var(--primary);
+    border-radius: 5px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+#generate-qr-button {
+    width: 100%;
+}
+
+#attendance-message {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* QR code display */
+
+.qr-panel {
+    text-align: center;
+}
+
+.qr-placeholder {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: var(--text-secondary);
+}
+
+.qr-placeholder[hidden],
+#qr-result[hidden] {
+    display: none;
+}
+
+.qr-placeholder span {
+    font-size: 65px;
+}
+
+.qr-placeholder h3 {
+    color: var(--text);
+}
+
+.qr-placeholder p {
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 260px;
+}
+
+#qr-result {
+    padding-top: 15px;
+}
+
+#qr-event-title {
+    margin: 18px 0;
+    overflow-wrap: anywhere;
+}
+
+#qr-code {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    margin: 25px auto;
+    padding: 16px;
+    background: white;
+    border-radius: 10px;
+}
+
+#qr-code img,
+#qr-code canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.countdown-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+#session-countdown {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 10px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+#session-expiry {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.qr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+
+/* Session status */
+
+.session-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+}
+
+.session-status.expired,
+.session-status.closed {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+}
+
+
+/* Session history */
+
+.session-history {
+    margin-top: 25px;
+}
+
+#attendance-sessions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.session-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.session-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.session-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.session-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 1050px) {
+
+    .attendance-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .attendance-panel {
+        padding: 20px;
+    }
+
+    .attendance-panel h2 {
+        font-size: 19px;
+    }
+
+    #session-countdown {
+        font-size: 34px;
+    }
+
+    .qr-actions {
+        flex-direction: column;
+    }
+
+    .qr-actions button {
+        width: 100%;
+    }
+
+    .session-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+.qr-actions button:disabled,
+.session-card-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.session-card-actions button[hidden] {
+    display: none;
+}
+
+.session-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* =========================
+   STUDENT ATTENDANCE PAGE
+========================= */
+
+.student-attendance-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.attendance-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 5%;
+}
+
+.student-attendance-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.student-attendance-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.student-attendance-card [hidden] {
+    display: none !important;
+}
+
+
+/* Loading, error and success states */
+
+.attendance-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 20px 0;
+}
+
+.attendance-state-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(249, 115, 22, 0.12);
+    border-radius: 18px;
+    font-size: 35px;
+    margin: 0 auto 15px;
+}
+
+.attendance-state p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.attendance-state .primary-btn {
+    margin-top: 10px;
+}
+
+
+/* Event information */
+
+.student-attendance-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.student-attendance-heading h1 {
+    font-size: 28px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.student-attendance-heading p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+
+/* Countdown */
+
+.student-countdown-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px;
+    margin-bottom: 30px;
+    background: rgba(249, 115, 22, 0.08);
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    border-radius: 10px;
+}
+
+.student-countdown-box span {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+#student-countdown {
+    color: var(--primary);
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Student form */
+
+.student-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.student-form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.student-form-group input {
+    width: 100%;
+    padding: 15px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+}
+
+.student-form-group input:focus {
+    border-color: var(--primary);
+}
+
+.student-privacy-note {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.student-submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.student-submit-btn:hover {
+    background: var(--primary-hover);
+}
+
+.student-submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#student-form-message {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+#student-form-message.message-error {
+    color: #ef4444;
+}
+
+#student-form-message.message-success {
+    color: #22c55e;
+}
+
+
+/* Successful check-in */
+
+.attendance-success-icon {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+    font-size: 45px;
+    font-weight: bold;
+}
+
+.attendance-footer {
+    margin-top: 25px;
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 12px;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+
+    .student-attendance-card {
+        padding: 25px 20px;
+    }
+
+    .student-attendance-heading h1 {
+        font-size: 24px;
+    }
+
+    .attendance-header {
+        padding: 20px 5%;
+    }
+
+}

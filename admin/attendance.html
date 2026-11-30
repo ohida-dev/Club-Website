@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CoolKidz | Manage Attendance</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/attendance.css">
+
+</head>
+
+<body class="admin-page">
+
+    <div id="admin-loading" class="admin-loading">
+        <p>Verifying administrator access...</p>
+    </div>
+
+    <div id="admin-layout" class="admin-layout" hidden>
+
+        <aside class="admin-sidebar" id="admin-sidebar">
+
+            <a href="../index.html" class="logo">
+                Cool<span>Kidz.</span>
+            </a>
+
+            <p class="sidebar-label">ADMIN PANEL</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="attendance.html" class="active">
+                    📱 Attendance
+                </a>
+
+                <a href="dashboard.html">
+                    📊 Dashboard
+                </a>
+
+                <a href="events.html">
+                    📅 Events
+                </a>
+
+                <a href="announcements.html">
+                    📢 Announcements
+                </a>
+
+
+                <a href="reports.html">
+                    📈 Reports
+                </a>
+
+                <a href="../index.html">
+                    🌐 View Website
+                </a>
+
+            </nav>
+
+            <button id="logout-button" class="logout-button">
+                Logout
+            </button>
+
+        </aside>
+
+
+        <div class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button id="sidebar-toggle"
+                            class="sidebar-toggle"
+                            type="button"
+                            aria-label="Toggle sidebar"
+                            aria-controls="admin-sidebar"
+                            aria-expanded="false">
+                        ☰
+                    </button>
+
+                    <h2>Manage Attendance</h2>
+
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button id="theme-toggle"
+                            class="theme-toggle"
+                            type="button"
+                            aria-label="Switch to light mode">
+                        ☀
+                    </button>
+
+                    <span id="admin-name">Admin</span>
+
+                </div>
+
+            </header>
+
+
+            <main class="admin-content">
+
+                <section class="management-heading">
+
+                    <div>
+
+                        <h1>Manage <span>Attendance.</span></h1>
+
+                        <p>
+                            Generate QR codes and track event attendance.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <div class="attendance-grid">
+
+                    <!-- QR generation settings -->
+
+                    <section class="attendance-panel">
+
+                        <h2>Create Attendance Session</h2>
+
+                        <p class="panel-description">
+                            Select an event and choose how long
+                            attendance will remain open.
+                        </p>
+
+                        <form id="attendance-session-form">
+
+                            <div class="form-group">
+
+                                <label for="attendance-event">
+                                    Select Event
+                                </label>
+
+                                <select id="attendance-event"
+                                        required>
+
+                                    <option value="">
+                                        Loading events...
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="session-duration">
+                                    QR Duration (minutes)
+                                </label>
+
+                                <input type="number"
+                                       id="session-duration"
+                                       min="1"
+                                       max="1440"
+                                       value="15"
+                                       required>
+
+                            </div>
+
+
+                            <p class="attendance-note">
+
+                                Generating a new QR code will close
+                                the previous session for this event.
+
+                            </p>
+
+
+                            <button type="submit"
+                                    id="generate-qr-button"
+                                    class="management-btn"
+                                    disabled>
+
+                                Generate QR Code
+
+                            </button>
+
+                        </form>
+
+                        <p id="attendance-message"
+                           role="status"></p>
+
+                    </section>
+
+
+                    <!-- QR code display -->
+
+                    <section class="attendance-panel qr-panel">
+
+                        <h2>Attendance QR Code</h2>
+
+                        <div id="qr-placeholder"
+                             class="qr-placeholder">
+
+                            <span>📱</span>
+
+                            <h3>No active QR code</h3>
+
+                            <p>
+                                Generate an attendance session
+                                to display its QR code here.
+                            </p>
+
+                        </div>
+
+
+                        <div id="qr-result" hidden>
+
+                            <span id="session-status"
+                                  class="session-status">
+                                Active
+                            </span>
+
+                            <h3 id="qr-event-title"></h3>
+
+                            <div id="qr-code"></div>
+
+                            <p class="countdown-label">
+                                Time Remaining
+                            </p>
+
+                            <div id="session-countdown">
+                                00:00
+                            </div>
+
+                            <p id="session-expiry"></p>
+
+                            <div class="qr-actions">
+
+                                <button type="button"
+                                        id="copy-link-button"
+                                        class="management-secondary-btn">
+
+                                    Copy Link
+
+                                </button>
+
+                                <button type="button"
+                                        id="download-qr-button"
+                                        class="management-secondary-btn">
+
+                                    Download QR
+
+                                </button>
+
+                                <button type="button"
+                                        id="close-session-button"
+                                        class="management-delete-btn">
+
+                                    Close Session
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- Session history -->
+
+                <section class="attendance-panel session-history">
+
+                    <h2>Attendance Sessions</h2>
+
+                    <p class="panel-description">
+                        View previous and currently active sessions.
+                    </p>
+
+                    <div id="attendance-sessions-list">
+
+                        <p>Loading sessions...</p>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <script src="../js/supabase.js"></script>
+
+    <script src="../js/main.js"></script>
+
+    <script src="../js/admin-attendance.js"></script>
+
+    <script src="../js/admin.js"></script>
+
+</body>
+
+</html>
